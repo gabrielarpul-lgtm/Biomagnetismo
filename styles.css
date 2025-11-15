@@ -1,0 +1,244 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  color: #ecfeff;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.app-header .subtitle {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.app-main {
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 0 1rem 2rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.tab-button {
+  border: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #111827;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.tab-button.active {
+  background: #0f766e;
+  color: #ecfeff;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 0.8rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  margin: 0.2rem 0 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  font-size: 0.9rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  border-radius: 999px;
+  border: none;
+  padding: 0.4rem 0.9rem;
+  background: #0f766e;
+  color: #ecfeff;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button + button {
+  margin-left: 0.4rem;
+}
+
+.info {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.small {
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.tiny {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.pairs-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.pairs-list {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  padding: 0.8rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+#pair-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+#pair-list li {
+  padding: 0.4rem 0.3rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+#pair-list li:hover {
+  background: #f3f4f6;
+}
+
+#pair-list li.active {
+  background: #0f766e;
+  color: #ecfeff;
+}
+
+.pair-detail {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  font-size: 0.9rem;
+}
+
+.system-info {
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.tag {
+  display: inline-block;
+  background: #e5e7eb;
+  color: #374151;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  margin-right: 0.3rem;
+  margin-bottom: 0.2rem;
+}
+
+.timer {
+  margin-top: 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.timer-controls {
+  margin-top: 0.5rem;
+}
+
+#session-history {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+#session-history li {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.4rem 0;
+}
+
+.recommendation-card {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.recommendation-card h4 {
+  margin: 0 0 0.4rem;
+}
+
+.recommendation-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.app-footer {
+  text-align: center;
+  font-size: 0.8rem;
+  padding: 1rem;
+  color: #6b7280;
+}

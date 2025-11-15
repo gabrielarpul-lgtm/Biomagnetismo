@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>BioMagApp - Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>BioMagApp (Demo)</h1>
+    <p class="subtitle">
+      Herramienta educativa sobre pares biomagnéticos.<br>
+      <strong>No reemplaza diagnóstico ni tratamiento médico.</strong>
+    </p>
+  </header>
+
+  <main class="app-main">
+    <nav class="tabs">
+      <button class="tab-button active" data-tab="home">Inicio</button>
+      <button class="tab-button" data-tab="pairs">Pares</button>
+      <button class="tab-button" data-tab="sessions">Sesiones & Recomendaciones</button>
+      <button class="tab-button" data-tab="library">Biblioteca</button>
+    </nav>
+
+    <!-- PANEL: INICIO -->
+    <section id="tab-home" class="tab-content active">
+      <h2>Panel central</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Buscar por enfermedad</h3>
+          <input id="search-disease" type="text" placeholder="Ej: gastritis, migraña..." />
+          <button id="btn-search-disease">Buscar</button>
+          <div id="disease-results"></div>
+        </div>
+        <div class="card">
+          <h3>Buscar por síntoma</h3>
+          <input id="search-symptom" type="text" placeholder="Ej: dolor de cabeza..." />
+          <button id="btn-search-symptom">Buscar</button>
+          <div id="symptom-results"></div>
+        </div>
+        <div class="card">
+          <h3>Explorar por sistemas del cuerpo</h3>
+          <select id="system-select">
+            <option value="">Selecciona un sistema...</option>
+          </select>
+          <div id="system-info" class="system-info"></div>
+        </div>
+        <div class="card">
+          <h3>Accesos rápidos</h3>
+          <ul>
+            <li><a href="#" data-tab-jump="pairs">Ver listado de pares biomagnéticos</a></li>
+            <li><a href="#" data-tab-jump="sessions">Ver mis sesiones & recomendaciones</a></li>
+            <li><a href="#" data-tab-jump="library">Leer teoría y ver videos</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL: PARES -->
+    <section id="tab-pairs" class="tab-content">
+      <h2>Pares biomagnéticos (demo)</h2>
+      <p class="info">
+        Esta sección muestra pares de ejemplo. La información es de carácter educativo y no constituye indicación clínica.
+      </p>
+      <div class="pairs-layout">
+        <aside class="pairs-list">
+          <input id="pair-search" type="text" placeholder="Buscar par por nombre..." />
+          <ul id="pair-list"></ul>
+        </aside>
+        <article class="pair-detail" id="pair-detail">
+          <p>Selecciona un par para ver sus detalles.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL: SESIONES & RECOMENDACIONES -->
+    <section id="tab-sessions" class="tab-content">
+      <h2>Sesiones & Recomendaciones</h2>
+
+      <div class="grid">
+        <!-- Crear nueva sesión -->
+        <div class="card">
+          <h3>Registrar sesión</h3>
+          <label for="session-pair-select">Par biomagnético</label>
+          <select id="session-pair-select"></select>
+
+          <label for="session-duration">Duración (minutos)</label>
+          <input id="session-duration" type="number" min="5" max="60" value="15" />
+
+          <label for="session-notes">Notas (opcional)</label>
+          <textarea id="session-notes" rows="3" placeholder="Ej: malestar digestivo después de comer..."></textarea>
+
+          <button id="btn-start-session">Iniciar temporizador</button>
+
+          <div class="timer" id="timer-display">Temporizador: 00:00</div>
+          <div class="timer-controls">
+            <button id="btn-stop-session" disabled>Detener</button>
+          </div>
+          <p class="tiny">
+            Este temporizador es solo una ayuda de registro. Ante cualquier molestia o síntoma preocupante, consulta a un profesional de la salud.
+          </p>
+        </div>
+
+        <!-- Recomendaciones -->
+        <div class="card">
+          <h3>Recomendaciones generales</h3>
+          <p class="small">
+            Basado en tus últimas sesiones y los sistemas más trabajados, se generan sugerencias
+            generales de autocuidado (alimentación, descanso, manejo de estrés, etc.).
+            No son indicaciones médicas.
+          </p>
+          <button id="btn-refresh-recs">Actualizar recomendaciones</button>
+          <div id="recommendations"></div>
+        </div>
+      </div>
+
+      <!-- Historial -->
+      <div class="card">
+        <h3>Historial de sesiones</h3>
+        <p class="small">Los datos se guardan solo en este navegador (localStorage).</p>
+        <button id="btn-clear-sessions">Borrar historial</button>
+        <ul id="session-history"></ul>
+      </div>
+    </section>
+
+    <!-- PANEL: BIBLIOTECA -->
+    <section id="tab-library" class="tab-content">
+      <h2>Biblioteca (teoría y videos) – Demo</h2>
+      <p class="info">
+        Este contenido es genérico y está pensado como ejemplo. Completa luego con tu propia literatura y enlaces.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Introducción al biomagnetismo</h3>
+          <ul>
+            <li>¿Qué es un par biomagnético? (visión alternativa / complementaria)</li>
+            <li>Historia general de la terapia biomagnética.</li>
+            <li>Conceptos básicos de imanes, polaridad y ubicación.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Seguridad y límites</h3>
+          <ul>
+            <li>No usar en personas con marcapasos u otros dispositivos electrónicos implantados.</li>
+            <li>No sustituir controles médicos ni medicamentos recetados.</li>
+            <li>Ante síntomas persistentes o graves, siempre acudir a un profesional de la salud.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Videos de ejemplo</h3>
+          <ul id="media-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      BioMagApp Demo – Uso exclusivamente educativo. No constituye práctica médica ni recomendación terapéutica.
+    </p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
